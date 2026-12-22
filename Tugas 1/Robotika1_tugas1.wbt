@@ -1,0 +1,85 @@
+#VRML_SIM R2025a utf8
+
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/robots/gctronic/e-puck/protos/E-puck.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/floors/protos/RectangleArena.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackground.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackgroundLight.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/factory/containers/protos/WoodenBox.proto"
+
+WorldInfo {
+  title "Robotika - Tugas 1: robot bergerak bebas tanpa menabrak tembok"
+}
+Viewpoint {
+  orientation -0.5696135337758915 0.5869635070930798 0.5753383904106637 2.0712876470396444
+  position -0.009472047500464986 -0.001454806257517427 1.8006556320330818
+}
+TexturedBackground {
+}
+TexturedBackgroundLight {
+}
+RectangleArena {
+}
+WoodenBox {
+  translation 0.12 0.2 0.05
+  name "box1"
+  size 0.1 0.1 0.1
+}
+WoodenBox {
+  translation -0.25 -0.15 0.05
+  name "box2"
+  size 0.1 0.1 0.1
+}
+WoodenBox {
+  translation 0.1 -0.3 0.05
+  name "box3"
+  size 0.1 0.1 0.1
+}
+E-puck {
+  hidden position_0_0 -2844.3591895743584
+  hidden position_0_1 -2917.1203885938944
+  hidden linearVelocity_0 -2.0041376387096414e-05 6.041885376408892e-08 3.566000597198736e-05
+  hidden angularVelocity_0 -3.7833750922220047e-06 1.645186348808988e-06 2.4259543144012654
+  hidden rotation_1 0 -0.9999999999999999 0 4.359430729185338
+  hidden linearVelocity_1 -0.057737477786912975 0.026705667486342684 -8.759433287306372e-06
+  hidden angularVelocity_1 -1.4590530966515103 -3.1817910418991873 2.462802144590956
+  hidden rotation_2 0 -1 0 1.722406062566279
+  hidden linearVelocity_2 0.05769749794129353 -0.026705564421644783 -8.540811568398405e-06
+  hidden angularVelocity_2 1.4590468021367475 3.181793672395603 2.4628076587720313
+  translation 0.46293270048353097 -0.45205042186957495 -0.0001286162567859031
+  rotation 1.4308691715807622e-06 -1.9775949071028196e-07 -0.9999999999989567 0.3670116070896329
+  controller "my_controller_street1"
+  turretSlot [
+    DistanceSensor {
+      translation 0.042 0.02 0.03
+      rotation 0 0 1 0.6
+      name "ds_left"
+      lookupTable [
+        0 1000 0
+        0.25 0 0
+      ]
+      numberOfRays 3
+      aperture 0.3
+    }
+    DistanceSensor {
+      translation 0.045 0 0.03
+      name "ds_center"
+      lookupTable [
+        0 1000 0
+        0.25 0 0
+      ]
+      numberOfRays 3
+      aperture 0.3
+    }
+    DistanceSensor {
+      translation 0.042 -0.02 0.03
+      rotation 0 0 1 -0.6
+      name "ds_right"
+      lookupTable [
+        0 1000 0
+        0.25 0 0
+      ]
+      numberOfRays 3
+      aperture 0.3
+    }
+  ]
+}

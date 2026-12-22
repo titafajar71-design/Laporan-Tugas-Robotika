@@ -1,0 +1,206 @@
+#VRML_SIM R2025a utf8
+
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/robots/gctronic/e-puck/protos/E-puck.proto"
+
+WorldInfo {
+  title "Robotika - Tugas 3: Line follower PID"
+}
+Viewpoint {
+  orientation -0.5773502691896258 0.5773502691896258 0.5773502691896258 2.0944
+  position 1.4372959490163657e-06 1.437300013355035e-06 2.1083039999957514
+}
+Background {
+  skyColor [
+    0.25 0.29 0.34
+  ]
+}
+DirectionalLight {
+}
+DEF TRACK_FLOOR Solid {
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColorMap ImageTexture {
+          url [
+            "image/track3.png"
+          ]
+          repeatS FALSE
+          repeatT FALSE
+        }
+        roughness 1
+        metalness 0
+      }
+      geometry IndexedFaceSet {
+        coord Coordinate {
+          point [
+            -0.5 -0.45 0
+            0.5 -0.45 0
+            0.5 0.45 0
+            -0.5 0.45 0
+          ]
+        }
+        texCoord TextureCoordinate {
+          point [
+            0 0
+            1 0
+            1 1
+            0 1
+          ]
+        }
+        coordIndex [
+          0, 1, 2, 3, -1
+        ]
+        texCoordIndex [
+          0, 1, 2, 3, -1
+        ]
+      }
+    }
+  ]
+  name "lintasan tugas 3"
+  boundingObject Pose {
+    translation 0 0 -0.01
+    children [
+      Box {
+        size 1 0.9 0.02
+      }
+    ]
+  }
+}
+Pose {
+  translation -0.35 0.005 0.32
+  rotation 1 0 0 -1.5708
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0 0 0
+        roughness 1
+        metalness 0
+      }
+    }
+  ]
+}
+Pose {
+  translation -0.34 -0.34 0.003
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0 0 0
+      }
+    }
+  ]
+}
+Pose {
+  translation 0.34 -0.34 0.003
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0 0 0
+      }
+    }
+  ]
+}
+# Tulisan START
+Transform {
+  translation -0.35 -0.37 0.005
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0 0 0
+      }
+      geometry Text {
+        string ["START"]
+        fontStyle FontStyle {
+          size 0.06
+          style "BOLD"
+          justify "CENTER"
+        }
+      }
+    }
+  ]
+}
+# Tulisan FINISH
+Transform {
+  translation 0.35 -0.37 0.005
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0 0 0
+      }
+      geometry Text {
+        string ["FINISH"]
+        fontStyle FontStyle {
+          size 0.06
+          style "BOLD"
+          justify "CENTER"
+        }
+      }
+    }
+  ]
+}
+E-puck {
+  hidden position_0_0 406.3216892678009
+  hidden position_0_1 362.14916823985027
+  hidden linearVelocity_0 6.746313139305955e-05 -4.82612842720426e-05 1.663138488557992e-07
+  hidden angularVelocity_0 0.0026333726127942005 0.00436228184134177 1.4066884947730225
+  hidden rotation_1 0 1 0 4.197829608307343
+  hidden linearVelocity_1 -0.031745559111015925 0.018290404895582545 -1.1393597842928877e-08
+  hidden angularVelocity_1 -0.9948666667303127 -1.729611140518913 1.4197841871400914
+  hidden rotation_2 0 -0.9999999999999999 0 2.2755795765657467
+  hidden linearVelocity_2 0.03192030273062493 -0.01841692584775701 -1.2958725381651495e-08
+  hidden angularVelocity_2 1.0001304747674113 1.73833742474341 1.4198055371189524
+  translation -0.36831062563466727 -0.3633954010449013 -8.09119529585553e-05
+  rotation 8.84088616931708e-05 0.0003926776572499656 0.999999918994062 -0.4974604236571416
+  controller "my_controller_pid"
+  groundSensorsSlot [
+    DistanceSensor {
+      translation 0.04 0.024 0.005
+      rotation 0 1 0 1.5708
+      name "gs0"
+      lookupTable [
+        0 1000 0
+        0.016 400 0
+      ]
+      type "infra-red"
+    }
+    DistanceSensor {
+      translation 0.04 0.012 0.005
+      rotation 0 1 0 1.5708
+      name "gs1"
+      lookupTable [
+        0 1000 0
+        0.016 400 0
+      ]
+      type "infra-red"
+    }
+    DistanceSensor {
+      translation 0.04 0 0.005
+      rotation 0 1 0 1.5708
+      name "gs2"
+      lookupTable [
+        0 1000 0
+        0.016 400 0
+      ]
+      type "infra-red"
+    }
+    DistanceSensor {
+      translation 0.04 -0.012 0.005
+      rotation 0 1 0 1.5708
+      name "gs3"
+      lookupTable [
+        0 1000 0
+        0.016 400 0
+      ]
+      type "infra-red"
+    }
+    DistanceSensor {
+      translation 0.04 -0.024 0.005
+      rotation 0 1 0 1.5708
+      name "gs4"
+      lookupTable [
+        0 1000 0
+        0.016 400 0
+      ]
+      type "infra-red"
+    }
+  ]
+}
